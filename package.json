@@ -1,11 +1,20 @@
 {
   "name": "team-swap",
-  "description": "Swap team logos until you find the hidden order.",
+  "description": "Swap soccer, NBA, or NFL team stickers two at a time until you crack the hidden order.",
   "private": true,
   "type": "module",
   "ghpApp": {
     "tier": 1,
-    "owner": "hassaanm"
+    "owner": "micahfcb",
+    "title": "Team Swap",
+    "game": true,
+    "cover": "art/cover.png",
+    "shots": [
+      "art/shot-1.png",
+      "art/shot-2.png",
+      "art/shot-3.png",
+      "art/shot-4.png"
+    ]
   },
   "scripts": {
     "test": "node --test tests/*.test.js",

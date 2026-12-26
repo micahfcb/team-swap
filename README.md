@@ -2,7 +2,7 @@
 
 Swap team logos until you find the hidden order.
 
-Live at https://hassaanm.github.io/team-swap/. It is made for a phone first. On an iPhone, open it in Safari and tap **Share → Add to Home Screen** to open it full screen like an app.
+Live at https://micahfcb.github.io/team-swap/. It is made for a phone first. On an iPhone, open it in Safari and tap **Share → Add to Home Screen** to open it full screen like an app.
 
 It is a static site: plain HTML, CSS, and JavaScript modules with no build step and no packages. Progress is saved in the browser on this device (see "Saved data").
 
