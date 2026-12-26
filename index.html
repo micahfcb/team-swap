@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dfe6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1534" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Team Swap">
+<meta name="description" content="Swap team logos until you find the hidden order.">
+<title>Team Swap</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<!-- assets:start (written by scripts/stamp.js: run npm run stamp) -->
+<meta name="build" content="59bdef97">
+<script type="importmap">
+{
+  "imports": {
+    "./js/game.js": "./js/game.js?v=ea4ea6b511",
+    "./js/main.js": "./js/main.js?v=ef950bdd57",
+    "./js/shell.js": "./js/shell.js?v=8fc6183126",
+    "./js/sound.js": "./js/sound.js?v=662f0c7a44",
+    "./js/store.js": "./js/store.js?v=b74fe39d26",
+    "./js/teams.js": "./js/teams.js?v=71d7edd4d3"
+  }
+}
+</script>
+<link rel="stylesheet" href="./styles.css?v=46bccdace3">
+<link rel="modulepreload" href="./js/game.js?v=ea4ea6b511">
+<link rel="modulepreload" href="./js/shell.js?v=8fc6183126">
+<link rel="modulepreload" href="./js/sound.js?v=662f0c7a44">
+<link rel="modulepreload" href="./js/store.js?v=b74fe39d26">
+<link rel="modulepreload" href="./js/teams.js?v=71d7edd4d3">
+<script type="module" src="./js/main.js?v=ef950bdd57"></script>
+<!-- assets:end -->
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="title">Team Swap</h1>
+    <div class="stepper" role="group" aria-label="Number of teams">
+      <button class="icon-btn" id="fewer" type="button" aria-label="Fewer teams">−</button>
+      <output id="count" aria-live="polite">5</output>
+      <button class="icon-btn" id="more" type="button" aria-label="More teams">+</button>
+    </div>
+    <button class="icon-btn" id="sound" type="button" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/>
+        <path class="sound-on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>
+        <path class="sound-off" d="M16 9.500l5 5M21 9.500l-5 5"/>
+      </svg>
+    </button>
+    <fieldset class="leagues" id="leagues"><legend class="sr-only">League</legend></fieldset>
+  </header>
+
+  <main class="screen" id="main">
+    <ol class="table" id="table"></ol>
+  </main>
+
+  <footer class="actionbar">
+    <div class="score" aria-live="polite">
+      <p class="tally"><span class="correct" id="correct">0</span> <span id="total"></span></p>
+      <p class="hint" id="hint"></p>
+      <p class="swaps" id="swaps"></p>
+    </div>
+    <button class="btn btn-primary" id="new" type="button">New game</button>
+    <p class="build-label" data-build-label></p>
+  </footer>
+</div>
+</body>
+</html>
