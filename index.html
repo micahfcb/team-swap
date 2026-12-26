@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#dfe6f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1534" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a44b8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06296f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,12 +16,12 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <!-- assets:start (written by scripts/stamp.js: run npm run stamp) -->
-<meta name="build" content="59bdef97">
+<meta name="build" content="592cf83d">
 <script type="importmap">
 {
   "imports": {
-    "./js/game.js": "./js/game.js?v=ea4ea6b511",
-    "./js/main.js": "./js/main.js?v=ef950bdd57",
+    "./js/game.js": "./js/game.js?v=1d53497568",
+    "./js/main.js": "./js/main.js?v=a57daa26aa",
     "./js/shell.js": "./js/shell.js?v=8fc6183126",
     "./js/sound.js": "./js/sound.js?v=662f0c7a44",
     "./js/store.js": "./js/store.js?v=b74fe39d26",
@@ -29,16 +29,21 @@
   }
 }
 </script>
-<link rel="stylesheet" href="./styles.css?v=46bccdace3">
-<link rel="modulepreload" href="./js/game.js?v=ea4ea6b511">
+<link rel="stylesheet" href="./styles.css?v=891ad9a217">
+<link rel="modulepreload" href="./js/game.js?v=1d53497568">
 <link rel="modulepreload" href="./js/shell.js?v=8fc6183126">
 <link rel="modulepreload" href="./js/sound.js?v=662f0c7a44">
 <link rel="modulepreload" href="./js/store.js?v=b74fe39d26">
 <link rel="modulepreload" href="./js/teams.js?v=71d7edd4d3">
-<script type="module" src="./js/main.js?v=ef950bdd57"></script>
+<script type="module" src="./js/main.js?v=a57daa26aa"></script>
 <!-- assets:end -->
 </head>
 <body>
+<div class="art" aria-hidden="true">
+  <svg data-art="soccer" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><path d="M-300 400H700M75 400a125 125 0 1 0 250 0a125 125 0 1 0-250 0M60-20V130H340V-20M140-20V46H260V-20M150 130a62 62 0 0 0 100 0M60 820V670H340V820M140 820V754H260V820M150 670a62 62 0 0 1 100 0"/><circle cx="200" cy="400" r="4"/></svg>
+  <svg data-art="nba" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><path d="M-300 400H700M130 400a70 70 0 1 0 140 0a70 70 0 1 0-140 0M130-20V190H270V-20M130 190a70 70 0 0 0 140 0M20-20V90C20 340 380 340 380 90V-20M130 820V610H270V820M130 610a70 70 0 0 1 140 0M20 820V710C20 460 380 460 380 710V820"/></svg>
+  <svg data-art="nfl" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><path d="M-300 80H700M-300 240H700M-300 400H700M-300 560H700M-300 720H700"/><path stroke-dasharray="2 30" stroke-width="16" d="M130-20V820M270-20V820"/></svg>
+</div>
 <div class="app">
   <header class="topbar">
     <h1 class="title">Team Swap</h1>
@@ -58,15 +63,20 @@
   </header>
 
   <main class="screen" id="main">
-    <ol class="table" id="table"></ol>
+    <div class="score" aria-live="polite">
+      <span class="correct" id="correct">0</span>
+      <p class="tally"><span id="total"></span><span class="swaps" id="swaps"></span></p>
+    </div>
+    <ol class="line" id="line"></ol>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <section class="tries" aria-labelledby="tries-title">
+      <h2 id="tries-title">Orders you tried</h2>
+      <p class="empty" id="empty">Each order you leave behind lands here with its score.</p>
+      <ol id="tries"></ol>
+    </section>
   </main>
 
   <footer class="actionbar">
-    <div class="score" aria-live="polite">
-      <p class="tally"><span class="correct" id="correct">0</span> <span id="total"></span></p>
-      <p class="hint" id="hint"></p>
-      <p class="swaps" id="swaps"></p>
-    </div>
     <button class="btn btn-primary" id="new" type="button">New game</button>
     <p class="build-label" data-build-label></p>
   </footer>

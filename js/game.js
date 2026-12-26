@@ -23,7 +23,7 @@ export function newGame(ids, count, random = Math.random) {
   const answer = shuffle(ids, random).slice(0, count);
   let order = shuffle(answer, random);
   if (countCorrect(order, answer) === count) order = [...answer.slice(1), answer[0]];
-  return { answer, order, swaps: 0, change: null };
+  return { answer, order, swaps: 0, change: null, tried: [] };
 }
 
 /** The game after swapping places i and j. `change` is how the number of correct teams moved. */
@@ -32,7 +32,8 @@ export function swap(game, i, j) {
   const order = [...game.order];
   [order[i], order[j]] = [order[j], order[i]];
   const change = countCorrect(order, game.answer) - countCorrect(game.order, game.answer);
-  return { ...game, order, swaps: game.swaps + 1, change };
+  const tried = [...game.tried, { order: game.order, correct: countCorrect(game.order, game.answer) }];
+  return { ...game, order, swaps: game.swaps + 1, change, tried };
 }
 
 /** Cleans saved state: a game that no longer fits the team list is dropped. */
@@ -46,5 +47,7 @@ export function validateState(state, teams) {
     && new Set(answer).size === state.count && answer.every((id) => ids.has(id))
     && [...order].sort().join() === [...answer].sort().join();
   if (!ok) state.game = null;
+  // Games saved before the list of tries existed start with an empty list.
+  else if (!Array.isArray(state.game.tried)) state.game.tried = [];
   return state;
 }

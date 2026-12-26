@@ -16,7 +16,8 @@ It is a static site: plain HTML, CSS, and JavaScript modules with no build step 
 | `js/game.js` | The rules: shuffle, swap, count correct teams. |
 | `js/teams.js` | The team lists. Edit this to add or remove teams. |
 | `js/sound.js` | Short synthesized sounds. |
-| `logos/` | Team logos, `logos/<league>/<id>.png`. |
+| `stickers/` | Team logos cut as stickers, `stickers/<league>/<id>.webp`. |
+| `scripts/stickers.py` | Cuts new stickers from logo PNG files. |
 | `js/store.js` | Saves and loads state under one `localStorage` key. |
 | `js/shell.js` | Build label and other app plumbing. |
 | `manifest.webmanifest` | Name, colors, and icons for Add to Home Screen. |
@@ -54,6 +55,6 @@ GitHub takes about a minute to publish. The app shows its build id at the bottom
 
 ## Saved data
 
-The app saves the league, the number of teams, the sound setting, the current game, and the fewest swaps for each league and size. Everything lives under one `localStorage` key, `team-swap:v1`. All apps on the same `github.io` account share one storage area, so the key starts with the repo name. If storage is blocked, the app still works for the session. Safari can delete storage for sites you have not visited in 7 days, unless the app is on the Home Screen.
+The app saves the league, the number of teams, the sound setting, the current game with the orders already tried, and the fewest swaps for each league and size. Everything lives under one `localStorage` key, `team-swap:v1`. All apps on the same `github.io` account share one storage area, so the key starts with the repo name. If storage is blocked, the app still works for the session. Safari can delete storage for sites you have not visited in 7 days, unless the app is on the Home Screen.
 
 Team names and logos belong to their owners. This is an unofficial fan game.
