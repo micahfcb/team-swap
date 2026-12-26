@@ -16,26 +16,26 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <!-- assets:start (written by scripts/stamp.js: run npm run stamp) -->
-<meta name="build" content="592cf83d">
+<meta name="build" content="c98a0cc4">
 <script type="importmap">
 {
   "imports": {
     "./js/game.js": "./js/game.js?v=1d53497568",
-    "./js/main.js": "./js/main.js?v=a57daa26aa",
+    "./js/main.js": "./js/main.js?v=0f40cd66f3",
     "./js/shell.js": "./js/shell.js?v=8fc6183126",
     "./js/sound.js": "./js/sound.js?v=662f0c7a44",
     "./js/store.js": "./js/store.js?v=b74fe39d26",
-    "./js/teams.js": "./js/teams.js?v=71d7edd4d3"
+    "./js/teams.js": "./js/teams.js?v=002d56242a"
   }
 }
 </script>
-<link rel="stylesheet" href="./styles.css?v=891ad9a217">
+<link rel="stylesheet" href="./styles.css?v=3086377874">
 <link rel="modulepreload" href="./js/game.js?v=1d53497568">
 <link rel="modulepreload" href="./js/shell.js?v=8fc6183126">
 <link rel="modulepreload" href="./js/sound.js?v=662f0c7a44">
 <link rel="modulepreload" href="./js/store.js?v=b74fe39d26">
-<link rel="modulepreload" href="./js/teams.js?v=71d7edd4d3">
-<script type="module" src="./js/main.js?v=a57daa26aa"></script>
+<link rel="modulepreload" href="./js/teams.js?v=002d56242a">
+<script type="module" src="./js/main.js?v=0f40cd66f3"></script>
 <!-- assets:end -->
 </head>
 <body>
@@ -70,15 +70,13 @@
     <ol class="line" id="line"></ol>
     <p class="hint" id="hint" aria-live="polite"></p>
     <section class="tries" aria-labelledby="tries-title">
-      <h2 id="tries-title">Orders you tried</h2>
-      <p class="empty" id="empty">Each order you leave behind lands here with its score.</p>
+      <h2 id="tries-title">Recent orders, newest first</h2>
       <ol id="tries"></ol>
     </section>
   </main>
 
   <footer class="actionbar">
     <button class="btn btn-primary" id="new" type="button">New game</button>
-    <p class="build-label" data-build-label></p>
   </footer>
 </div>
 </body>

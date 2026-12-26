@@ -1,5 +1,5 @@
 // The teams in each league. The logo of a team is logos/<league>/<id>.png.
-export const LEAGUES = { soccer: 'Soccer', nba: 'NBA', nfl: 'NFL' };
+export const LEAGUES = { soccer: 'UCL', nba: 'NBA', nfl: 'NFL' };
 
 export const TEAMS = {
   soccer: [

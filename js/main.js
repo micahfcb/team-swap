@@ -1,10 +1,9 @@
-import { askToKeepStorage, prefersReducedMotion, showBuildLabel } from './shell.js';
+import { askToKeepStorage, prefersReducedMotion } from './shell.js';
 import { createStore } from './store.js';
 import { LEAGUES, TEAMS } from './teams.js';
 import { MAX_COUNT, MIN_COUNT, countCorrect, isSolved, newGame, swap, validateState } from './game.js';
 import { sounds, unlock } from './sound.js';
 
-showBuildLabel();
 askToKeepStorage();
 
 const store = createStore(
@@ -64,8 +63,11 @@ function buildLine() {
     slot.append(place, team);
     return slot;
   }));
-  $('tries').replaceChildren(...state.game.tried.map(tryRow).reverse());
+  $('tries').replaceChildren(...[...state.game.tried, currentTry()].map(tryRow).reverse());
 }
+
+/** The order on the line right now. It is always the top row of the list. */
+const currentTry = () => ({ order: state.game.order, correct: countCorrect(state.game.order, state.game.answer) });
 
 function tryRow({ order, correct }) {
   const row = document.createElement('li');
@@ -117,7 +119,6 @@ function render() {
   else if (game.change === 0) hint = 'No change.';
   if (game.change === -2 && picked === null) hint = 'Down 2. Both were right before.';
   $('hint').textContent = hint;
-  $('empty').hidden = game.tried.length > 0;
 
   $('count').textContent = state.count;
   $('fewer').disabled = state.count === MIN_COUNT;
@@ -140,7 +141,7 @@ function tapTeam(place) {
   rows[0].append(pair[1]);
   rows[1].append(pair[0]);
 
-  $('tries').prepend(tryRow(state.game.tried.at(-1)));
+  $('tries').prepend(tryRow(currentTry()));
   $('tries').scrollTop = 0;
 
   if (isSolved(state.game)) {
@@ -190,6 +191,7 @@ $('leagues').append(...Object.entries(LEAGUES).map(([value, label]) => {
   const input = Object.assign(document.createElement('input'), { type: 'radio', name: 'league', value });
   const text = document.createElement('span');
   text.textContent = label;
+  if (value === 'soccer') input.setAttribute('aria-label', 'Champions League');
   el.append(input, text);
   return el;
 }));

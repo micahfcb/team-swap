@@ -198,7 +198,6 @@ button:disabled { cursor: default; }
 /* ---------- Orders you tried ---------- */
 .tries { min-height: 0; width: 100%; max-width: 520px; margin: var(--space-4) auto 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .tries h2 { font-size: var(--step--1); font-weight: 700; color: var(--muted); padding-bottom: var(--space-1); border-bottom: 1.5px solid var(--line); }
-.empty { padding-top: var(--space-2); font-size: var(--step--1); color: var(--muted); }
 .tries ol { list-style: none; margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; }
 .tries li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) var(--space-1) var(--space-1) 0; border-bottom: 1px solid var(--line); }
 .strip { display: flex; flex: 1; gap: 4px; min-width: 0; }
@@ -208,7 +207,6 @@ button:disabled { cursor: default; }
 /* ---------- Main action ---------- */
 .actionbar { justify-items: center; }
 .btn-primary { max-width: 520px; min-height: 54px; border-radius: var(--radius-l); font-weight: 900; line-height: 1; }
-.build-label { line-height: 1; }
 
 /* ---------- Wider and shorter screens ---------- */
 @media (max-width: 359px) { .title { font-size: var(--step-0); } }
@@ -235,7 +233,6 @@ button:disabled { cursor: default; }
   .hint { grid-area: 2 / 2; }
   .tries { grid-area: 3 / 1 / 4 / 3; }
   .actionbar { padding-block: var(--space-2); }
-  .actionbar .build-label { display: none; }
 }
 
 /* ---------- Reduced motion ----------

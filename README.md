@@ -51,7 +51,7 @@ bash ~/.agents/skills/ghp-app/scripts/publish.sh . --message "What changed, in p
 
 Use the script rather than `git push`. It stamps the file URLs, runs the tests, commits with your GitHub noreply email, and waits until the live site shows the new build.
 
-GitHub takes about a minute to publish. The app shows its build id at the bottom (for example "Build 3f9a2c1b"). When the phone shows the new id, it runs the new build. To skip the phone's 10-minute cache, open the live link with `?v=<build id>` on the end.
+GitHub takes about a minute to publish. The build id is in the page's `build` meta tag. To skip the phone's 10-minute cache, open the live link with `?v=<build id>` on the end.
 
 ## Saved data
 
